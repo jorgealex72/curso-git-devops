@@ -1,0 +1,46 @@
+name: Pipeline CI - Curso Git DevOps
+# ¿Cuándo se ejecuta este pipeline?
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+# ¿Qué hace el pipeline?
+jobs:
+  verificar-codigo:
+    runs-on: ubuntu-latest
+    steps:
+      # Paso 1: Descarga el código del repositorio
+      - name: Descargar codigo del repositorio
+        uses: actions/checkout@v3
+      # Paso 2: Configura Python
+      - name: Configurar Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      # Paso 3: Verifica la sintaxis del codigo Python
+      - name: Verificar sintaxis Python
+        run: |
+          echo "Verificando sintaxis de todos los archivos .py..."
+          python -m py_compile app.py
+          echo "✅ Sintaxis correcta!"
+      # Paso 4: Ejecuta pruebas basicas de las funciones
+      - name: Ejecutar pruebas de funciones matematicas
+        run: |
+          python -c "
+          from app import suma, resta, multiplica
+          assert suma(2, 3) == 5, 'Error en suma'
+          assert resta(10, 4) == 6, 'Error en resta'
+          assert multiplica(3, 4) == 12, 'Error en multiplica'
+          print('✅ Todas las pruebas pasaron exitosamente!')
+          "
+      # Paso 5: Verificacion de seguridad basica
+      - name: Verificar que no hay secretos expuestos
+        run: |
+          echo "Buscando posibles secretos en el codigo..."
+          if grep -r "PASSWORD\s*=" --include="*.py" .; then
+            echo "❌ ERROR: Se encontro una posible contraseña en texto plano!"
+            exit 1
+          else
+            echo "✅ Sin secretos detectados. Repositorio seguro!"
+          fi

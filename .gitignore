@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+._*
+.AppleDouble
+# Logs
+*.log
+# Entornos virtuales Python
+.venv/
+__pycache__/
+# Variables de entorno (¡NUNCA subas secretos!)
+.env

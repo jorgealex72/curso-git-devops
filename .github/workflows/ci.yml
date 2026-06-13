@@ -32,6 +32,7 @@ jobs:
           assert suma(2, 3) == 5, 'Error en suma'
           assert resta(10, 4) == 6, 'Error en resta'
           assert multiplica(3, 4) == 12, 'Error en multiplica'
+	  assert division(10, 2) == 5, 'Error en division'
           print('✅ Todas las pruebas pasaron exitosamente!')
           "
       # Paso 5: Verificacion de seguridad basica
